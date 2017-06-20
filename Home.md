@@ -4,7 +4,7 @@ QuetzalCoaTL (COALescence Template Library), or Quetzal for shorter use, is a C+
 
 If you are a scientist interested in studying how populations grow and spread in complex environments using Approximate Bayesian Computation (ABC), this library can offer you some usefull tools for building complex generative models of genetic data.
 
-* Because of ABC is computationally intensive, we wanted Quetzal to be **fast** enough to run millions of simulations under minimal time.
+* Because of ABC is computationally intensive, we wanted Quetzal to be **fast** enough to run millions of simulations in a minimal amount of time.
 
 * Because the set of all possible simulation models is infinite, we wanted Quetzal to be **modular**, so you could feel free to recombine the tools we offer in the way which is most desirable for your own purpose.
 
