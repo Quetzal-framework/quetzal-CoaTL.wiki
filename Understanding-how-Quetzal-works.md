@@ -61,7 +61,7 @@ int main(){
   std::mt19937 rng;
   auto last = coalescence::BinaryMerger::merge(nodes.begin(), nodes.end(), N, init, branch, rng);
 
-  std::copy(nodes.begin(), last, std::ostream_iterator<T>(std::cout, " "));
+  std::copy(nodes.begin(), last, std::ostream_iterator<node_type>(std::cout, " "));
 
   return 0;
 }
