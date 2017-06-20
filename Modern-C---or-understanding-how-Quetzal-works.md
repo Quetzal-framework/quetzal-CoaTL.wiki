@@ -6,7 +6,7 @@ Some usefull ressources are listed further if you want to know more about modern
 
 # A simple coalescence example
 
-> Imagine you sampled five gene copies, and you want to simulate a one-generation step of coalescence in a standard Wright-Fisher model of size N.
+> Imagine you sampled five gene copies at time t, and you want to simulate a one-generation step of coalescence in a standard Wright-Fisher model of size N.
 
 Did you get it ? Yes ? Are you sure, really ?
 
@@ -30,12 +30,45 @@ In two words : we give you the general algorithm, you supply the specific-case d
 
 Let's have a look at what makes this awesome !
 
-## Couting the leaves of a tree
+## Examples
+### Couting the leaves of a tree
 
-If you are interested in the number of genes copies sharing a same ancestor at a given time, very basic stuffs will do the trick : you could just define the leaves as being integers, and the coalescence operation being a sum operand between leaves.
+If you are interested in the number of genes copies sharing a same ancestor at a given time, very basic stuffs will do the trick : 
+1. Create 5 nodes with value 1 (nodes are integers) at time 0 (time is integer)
+2. When a coalescence event occurs, initialize the new parent with 0 value (using integer default constructor).
+3. Define the branching of a child node A to a parent node B as a sum operand taking B as first argument and A as second argument.
 
-## Collecting the coalescence times
+```
+#include "quetzal/coalescence.h"
+#include <random> // std::mt19937
+#include <iostream> // std::cout
+#include <iterator> // std::ostream_iterator
+#include <algorithm> // std::copy
 
+
+int main(){
+
+  using coalescence::BinaryMerger;
+  using node_type = int;
+  std::vector<node_type> nodes = {1,1,1,1,1};
+  std::mt19937 rng;
+
+  auto init = node_type(); // parent initialization with 0 value
+  auto branching = [](T parent, T child){ return parent + child;};
+
+  auto last = BinaryMerger::merge(nodes.begin(), nodes.end(), N, init, branching, rng);
+
+  std::cout << "\nAfter one binary merge generation:\n";
+  for(auto it = nodes.begin(); it != last; ++it){
+    std::cout << *it << std::endl;
+  }
+
+return 0;
+}
+```
+
+
+### Collecting the coalescence times
 If you are interested in studying the distributions of some quantities related to the exact topology of the gene genealogies, you surely will have to use more advanced data structure to represent the nodes of the genealogies, and you will need to define the coalescence event as a branching process between nodes.
 
 
