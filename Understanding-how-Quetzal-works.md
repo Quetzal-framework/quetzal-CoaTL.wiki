@@ -4,27 +4,31 @@ If you are unfamiliar with modern C++ style (iterators, lambdas, auto type infer
 
 Then we hope this page will give you some usefull tips to quickly jump into Quetzal.
 
-# A simple coalescence example
+But first, and because we think it's an important point to understand how powerful modern C++ (and Quetzal) can be, let think a while about this wonderful difference between computers and humans : the abstraction !
 
-> Imagine you sampled 4 gene copies at time t, and you want to simulate a one-generation step of coalescence in a standard Wright-Fisher model of size N=3.
+# Abstractness versus data representation
 
-Did you get it ? Yes ? Are you sure, really ?
+> Imagine you sampled gene copies at time t, and you want to simulate a one-generation step of coalescence in a standard Wright-Fisher model of size N.
 
-You surely intuitively understood what is meant by _gene copies_, _generation_ and _coalescence_, for sure, but you did not ask yourself :
+Did you get it ? Yes ? Are you sure, really ? :wink:
+
+You surely intuitively understood what is meant by _gene copies_, _generation_ and _coalescence_. Interestingly you did not ask yourself :
 
 * if the gene copies were integers or character strings. 
 * if time was encoded using JJMMYY, JJMMYYYY or a simple integer.
 * what was the exact meaning of a coalescence event in terms of data manipulation. 
 
-Do not panic, your (absence of) reaction was perfectly fine ! You abstracted all these silly details away, because they are quite irrelevant for having a good understanding of the general problem.
+Do not panic, your (absence of) reaction was perfectly fine ! :relieved: You abstracted all these silly details away, because they are irrelevant for having a good understanding of the general problem.
 
-## Understanding why details are soooo boring & dangerous
+Actually, too much details can greatly hit the quality of your code, in terms of robustness, efficiency, extensibility, and intellectual overhead ! :fearful:
+
+## Understanding why details can be soooo boring and dangerous
 
 Definitely, we do not need to precise these _implementation details_ so early, because : 
 1. details are useless when defining or manipulating general concepts (such as coalescence algorithms).
 2. details have the bad habit to be case specific (for sure you will want a different representation of gene copies than your colleague!).
 
-Because we can not anticipate what you will want, the **general interfaces** used in Quetzal let you great freedom in defining the data structures you use in the coalescence process and the operations used for reconstructing the genealogy. You will be totally fine at finding an optimal but **case-specific implementation** of data for solving your problem efficiently ! :+1: 
+Because we can not anticipate what you will want, the **abstract interfaces** used in Quetzal let you great freedom in defining the data structures you use in the coalescence process and the operations used for reconstructing the genealogy. You will be totally fine at finding an optimal but **case-specific implementation** of data for solving your problem efficiently ! :+1: 
 
 > In two words : we give you the general algorithm, you supply the specific-case data.
 
@@ -35,7 +39,7 @@ Let's have a look at what makes this awesome !
 
 Let's assume that for some reason you are interested in the number of genes copies sharing a same ancestor after one generation of coalescence backward in time. In this case, very basic stuffs will do the trick : 
 1. Create 4 nodes with value 1 (nodes are integers) at time 0 (time is integer)
-2. When a coalescence event occurs, the new parent is initialized with a 0 value.
+2. When a coalescence event occurs, the new parent is initialized with a 0 value, and later receives the sum of the connected children.
 3. Define the branching of a child node A to a parent node B as a sum operand taking B as first argument and A as second argument.
 4. Use a stochastic binary merge algorithm. If N is small enough, it will likely draw two nodes at random in the given range of iterators, merge them into a new node, and give you back the new last iterator.
 5. You can access the new configuration by iterating on the collection of nodes, using the returned last iterator.
@@ -81,8 +85,9 @@ Coalescence will be performed using the summation of an empty string (the parent
 >Output:
 ```cd b a```
 
-This is interesting because it means you can very easily switch between data representations, with minor changes on the code.
-:+1: As much as you can, try to forget the type of the data that you manipulate, using type deduction with ```auto``` or type aliasing with ```using``` keyword.
+This is interesting because it means you can very easily switch between data representations, with minor changes on the code. :+1: 
+
+Tip : As much as you can, try to forget the type of the data that you manipulate, using type deduction with ```auto``` or type aliasing with ```using``` keyword. You will soon write very robust code ! :1st_place_medal: 
 
 ### Constructing a Newick formula
 
@@ -129,6 +134,8 @@ int main(){
 >Output:
 ```((c,d),(a,b))```
 
-Through this very easy example of binary coalescence, we hope you now see how handy it can be to use quetzal algorithms. You can tackle an open-ended number of situations using the same algorithm, without loss of efficiency, if you provide the data to treat and the way you want the algorithm to manipulate them.
+Through these very simple examples of binary coalescence (we apologize to statisticians for using binary merge approximation with so small population sizes :grin: ), we hope you now see how handy it can be to use Quetzal algorithms. 
 
-Modern C++ can be a bit strange at first glance for those used to older styles, but it has enormous advantages. If you are not familiar, just keep learning, you will discover awesome features !
+> You can tackle an open-ended number of situations using the same algorithm, without loss of efficiency, if you provide the data to treat and the way you want the algorithm to manipulate them.
+
+Modern C++ can be a bit strange at first glance for those used to older styles, but it has enormous advantages. If you are not familiar, just keep learning, you will discover awesome features ! :wink:
