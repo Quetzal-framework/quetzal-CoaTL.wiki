@@ -55,7 +55,7 @@ int main(){
   std::vector<node_type> nodes = {1,1,1,1};
   unsigned int N = 3;
 
-  node_type init = 0;
+  node_type init;
   auto branch = [](node_type parent, node_type child){ return parent + child;};
 
   std::mt19937 rng;
@@ -69,21 +69,15 @@ int main(){
 >Output:
 ```2 1 1```
 
+### Manipulating strings with coalescence algorithms
 Instead of integers, you could have used strings, for a quite similar effect. Just add the ```include<string>``` directive, and rewrite the nodes definition : 
 ```cpp
   // ...
   using node_type = std::string;
-  std::vector<node_type> nodes = {a,b,c,d};
+  std::vector<node_type> nodes = {"a","b","c","d"};
   // ...
 ```
 Coalescence will be performed using the summation of an empty string (the parent) and the child string. In the case of strings, the addition means a concatenation.
 >Output:
 ```cd b a```
 
-### Collecting the coalescence times
-If some times later you are interested in studying the distribution of some quantities related to the exact topology of the simulated gene genealogies, you surely will have to use more advanced data structure and algorithms to represent the genealogical process.
-Let's assume
-
-
-
-This can be a bit tricky at first time, but this provides an excellent flexibility, and you you can customise your data structure to obtain awesome speed !
