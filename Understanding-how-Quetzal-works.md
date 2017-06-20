@@ -1,8 +1,8 @@
 # Intro
 
-If you are unfamiliar with modern C++ style (lambdas, auto type inference, compile-time versus runtime polymorphism etc..), you should probably first check [this page](https://msdn.microsoft.com/en-us/library/hh279654.aspx), then we hope this page will give you some usefull tips to quickly jump into Quetzal.
+If you are unfamiliar with modern C++ style (iterators, lambdas, auto type inference, compile-time versus runtime polymorphism etc..), you should probably first check [this page](https://msdn.microsoft.com/en-us/library/hh279654.aspx). Some usefull ressources are listed [here](https://stackoverflow.com/questions/388242/the-definitive-c-book-guide-and-list) if you want to know more about modern C++ !
 
-Some usefull ressources are listed further if you want to know more about modern C++ !
+Then we hope this page will give you some usefull tips to quickly jump into Quetzal.
 
 # A simple coalescence example
 
@@ -31,7 +31,7 @@ Because we can not anticipate what you will want, the **general interfaces** use
 Let's have a look at what makes this awesome !
 
 ## Examples
-### Couting the leaves of a tree
+### Counting the leaves of a tree
 
 Let's assume that for some reason you are interested in the number of genes copies sharing a same ancestor after one generation of coalescence backward in time. In this case, very basic stuffs will do the trick : 
 1. Create 4 nodes with value 1 (nodes are integers) at time 0 (time is integer)
@@ -129,3 +129,6 @@ int main(){
 >Output:
 ```((c,d),(a,b))```
 
+Through this very easy example of binary coalescence, we hope you now see how handy it can be to use quetzal algorithms. You can tackle an open-ended number of situations using the same algorithm, without loss of efficiency, if you provide the data to treat and the way you want the algorithm to manipulate them.
+
+Modern C++ can be a bit strange at first glance for those used to older styles, but it has enormous advantages. If you are not familiar, just keep learning, you will discover awesome features !
