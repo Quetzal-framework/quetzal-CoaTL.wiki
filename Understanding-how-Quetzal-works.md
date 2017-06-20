@@ -7,7 +7,9 @@ The most advanced readers still could be interested by some Quetzal features exp
 
 Because we think it's an important point to understand how powerful modern C++ can be (and from here Quetzal), let think a while about this wonderful difference between computers and humans : the abstraction !
 
-# Abstractness versus data representation
+# Jump into Quetzal flexibility
+
+## Abstractness versus data representation
 
 > Imagine you sampled gene copies at time t, and you want to simulate a one-generation step of coalescence in a standard Wright-Fisher model of size N.
 
@@ -23,26 +25,36 @@ Do not panic, your (absence of) reaction was perfectly fine ! :relieved: You abs
 
 Actually, too many details can greatly hit the quality of your code, in terms of robustness, efficiency, extensibility, and intellectual overhead ! :fearful:
 
-## Understanding why details can be soooo boring and dangerous
+We humans are much more comfortable with abstract concepts, whereas computers are so incredibly good at handling intimidating number of details. Modern C++ offers ways to reconcile these two different world, allowing you to write code with very pleasant levels of abstraction, so you can manipulate concepts more tightly linked with your research thema than with the fearsome internal details of the computer.
 
-Definitely, we do not need to precise these _implementation details_ so early, because : 
+## Understanding why precising details should be delayed as much as possible
+
+Definitely, we do not need to precise _implementation details_ too early, because : 
 1. details are useless when defining or manipulating general concepts (such as coalescence algorithms).
 2. details have the bad habit to be case specific (for sure you will want a different representation of gene copies than your colleague!).
 
-Because we can not anticipate what you will want, the **abstract interfaces** used in Quetzal let you great freedom in defining the data structures you use in the coalescence process and the operations used for reconstructing the genealogy. You will be totally fine at finding an optimal but **case-specific implementation** of data for solving your problem efficiently ! :+1: 
+Because we can not anticipate what you will want, we used **abstract interfaces** in Quetzal for letting you great freedom in defining the data structures you use in the coalescence process and the operations used for reconstructing the genealogy. You will be totally fine at finding optimal (but case-specific) implementation details for solving your problem efficiently ! :+1: 
 
 > In two words : we give you the general algorithm, you supply the specific-case data.
+
+You could think that we are imposing you more work. Actually, it's the reverse: we aliviate you from the tedious task to copy and paste ten times the same algorithm changing some minor intern details (with all the potential bugs and the maintenance burden that could arise from such major code duplication).
 
 Let's have a look at what makes this awesome !
 
 ## Examples
+
+Here we present three real-case problems we had to deal with at some point of our project : counting the leaves of a genealogical tree, manipulate different types of data with coalescence algorithms, and construct the Newick formula of a tree.
+
+* You will see that switching from one problem to another can be done with very little amount of modification. That's good :+1: 
+* Without abstraction, you would have had either to hinder efficiency or to rewrite dozens of lines for adapting the algorithms to each new case you encounter. That would have been very bad, if not infeasible ! :-1: 
+
 ### Counting the leaves of a tree
 
 Let's assume that for some reason you are interested in the number of genes copies sharing a same ancestor after one generation of coalescence backward in time. In this case, very basic stuffs will do the trick : 
 1. Create 4 nodes with value 1 (nodes are integers) at time 0 (time is integer)
 2. When a coalescence event occurs, the new parent is initialized with a 0 value, and later receives the sum of the connected children.
 3. Define the branching of a child node A to a parent node B as a sum operand taking B as first argument and A as second argument.
-4. Use a stochastic binary merge algorithm. If N is small enough, it will likely draw two nodes at random in the given range of iterators, merge them into a new node, and give you back the new last iterator.
+4. Use a stochastic binary merge algorithm. If N is small enough, it will likely draw two nodes at random in the range given by [iterators](https://msdn.microsoft.com/en-us/library/k3tf6509.aspx), merge them into a new node, and give you back the new last iterator.
 5. You can access the new configuration by iterating on the collection of nodes, using the returned last iterator.
 
 ```cpp
@@ -61,11 +73,12 @@ int main(){
   unsigned int N = 3;
 
   node_type init;
+  // this is called a lambda, a usefull small local function object:
   auto branch = [](node_type parent, node_type child){ return parent + child;};
 
   std::mt19937 rng;
   auto last = coalescence::BinaryMerger::merge(nodes.begin(), nodes.end(), N, init, branch, rng);
-
+  // this is a standard way to print the nodes collection
   std::copy(nodes.begin(), last, std::ostream_iterator<node_type>(std::cout, " "));
 
   return 0;
@@ -74,8 +87,12 @@ int main(){
 >Output:
 ```2 1 1```
 
+
+
 ### Manipulating strings with coalescence algorithms
-Instead of integers, you could have used strings, for a quite similar effect. Just add the ```include<string>``` directive, and rewrite the nodes definition : 
+Instead of integers, you could have used strings, for a quite similar effect. 
+
+Just add the ```#include <string>``` directive, and rewrite the nodes definition : 
 ```cpp
   // ...
   using node_type = std::string;
@@ -88,15 +105,15 @@ Coalescence will be performed using the summation of an empty string (the parent
 
 This is interesting because it means you can very easily switch between data representations, with minor changes on the code. :+1: 
 
-Tip : As much as you can, try to forget the type of the data that you manipulate, using type deduction with ```auto``` or type aliasing with ```using``` keyword. You will soon write very robust code ! :1st_place_medal: 
+> Tip : As much as you can, try to forget the type of the data that you manipulate, using type deduction with ```auto``` or type aliasing with ```using``` keyword (as we did using a new type name ```node_type``` for aliasing ```std::string```. You will soon write very robust code ! :1st_place_medal:
 
 ### Constructing a Newick formula
 
 When simulating genealogical trees, it can be very frustrating not to be able to visualize them, especially if we have an interest in topological properties : data visualization is not the strongest point of C++ ! 
 
-Fortunately, we saw that manipulating strings with coalescence was very easy, so we can make the coalescence algorithm build a Newick formula and export it to a dedicated platform for tree visualization (as this [beautiful site](http://trex.uqam.ca/index.php?action=newick&project=trex)) !
+Fortunately, we saw that manipulating strings with coalescence was very easy, so we can make the coalescence algorithm build a Newick formula and export it to a dedicated platform for tree visualization (like this [cool site](http://trex.uqam.ca/index.php?action=newick&project=trex)) !
 
-We just need to change the branching function to make it build the newick formula piece by piece.
+We just need to change the branching function to make it build the newick formula piece by piece, and to add a ```while``` statement to coalesce until MRCA is found. 
 
 ```cpp
 #include "quetzal/coalescence.h"
@@ -123,7 +140,6 @@ int main(){
   std::mt19937 rng;
   auto last  = nodes.end();
   while(std::distance(nodes.begin(), last) > 1){
-    std::cout << std::distance(nodes.begin(), last) << std::endl;
     last = coalescence::BinaryMerger::merge(nodes.begin(), last, N, init, branch, rng);
   }
 
@@ -135,7 +151,9 @@ int main(){
 >Output:
 ```((c,d),(a,b))```
 
-Through these very simple examples of binary coalescence (we apologize to statisticians for using binary merge approximation with so small population sizes :grin: ), we hope you now see how handy it can be to use Quetzal algorithms. 
+# Conclusion
+
+Through these very simple examples of binary coalescence (we apologize to statisticians for using binary merge approximation with so small population sizes :grin: ), we hope you now begin to understanf how handy it can be to use Quetzal algorithms.
 
 > You can tackle an open-ended number of situations using the same algorithm, without loss of efficiency, if you provide the data to treat and the way you want the algorithm to manipulate them.
 
