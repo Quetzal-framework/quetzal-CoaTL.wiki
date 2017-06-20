@@ -38,7 +38,7 @@ If you are interested in the number of genes copies sharing a same ancestor at a
 2. When a coalescence event occurs, initialize the new parent with 0 value (using integer default constructor).
 3. Define the branching of a child node A to a parent node B as a sum operand taking B as first argument and A as second argument.
 
-```
+```cpp
 #include "quetzal/coalescence.h"
 #include <random> // std::mt19937
 #include <iostream> // std::cout
