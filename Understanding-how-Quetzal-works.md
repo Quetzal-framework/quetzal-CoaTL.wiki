@@ -18,7 +18,7 @@ You surely intuitively understood what is meant by _gene copies_, _generation_ a
 
 Do not panic, your (absence of) reaction was perfectly fine ! You abstracted all these silly details away, because they are quite irrelevant for having a good understanding of the general problem.
 
-## Understanding why details are soooo boring/dangerous
+## Understanding why details are soooo boring & dangerous
 
 Definitely, we do not need to precise these _implementation details_ so early, because : 
 1. details are useless when defining or manipulating general concepts (such as coalescence algorithms).
@@ -81,3 +81,8 @@ Coalescence will be performed using the summation of an empty string (the parent
 >Output:
 ```cd b a```
 
+This is interesting because it means you can very easily switch between data representations, with minor changes on the code.
+:+1: As much as you can, try to forget the type of the data that you manipulate, using type deduction with ```auto``` or type aliasing with ```using``` keyword.
+
+### Constructing a Newick formula
+If you simulate genealogical trees
