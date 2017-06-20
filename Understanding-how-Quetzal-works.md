@@ -85,4 +85,47 @@ This is interesting because it means you can very easily switch between data rep
 :+1: As much as you can, try to forget the type of the data that you manipulate, using type deduction with ```auto``` or type aliasing with ```using``` keyword.
 
 ### Constructing a Newick formula
-If you simulate genealogical trees
+
+When simulating genealogical trees, it can be very frustrating not to be able to visualize them, especially if we have an interest in topological properties : data visualization is not the strongest point of C++ ! 
+
+Fortunately, we saw that manipulating strings with coalescence was very easy, so we can make the coalescence algorithm build a Newick formula and export it to a dedicated platform for tree visualization (as this [beautiful site](http://trex.uqam.ca/index.php?action=newick&project=trex)) !
+
+We just need to change the branching function to make it build the newick formula piece by piece.
+
+```cpp
+#include "quetzal/coalescence.h"
+
+#include <random>    // std::mt19937
+#include <iostream>  // std::cout
+#include <iterator>  // std::ostream_iterator
+#include <algorithm> // std::copy
+#include <string>
+
+int main(){
+
+  using node_type = std::string;
+  std::vector<node_type> nodes = {"a","b","c","d"};
+  unsigned int N = 100;
+
+  node_type init;
+
+  auto branch = [](node_type parent, node_type child){
+    if(parent.size() == 0) return "(" + child;
+    else return parent + "," + child + ")";
+  };
+
+  std::mt19937 rng;
+  auto last  = nodes.end();
+  while(std::distance(nodes.begin(), last) > 1){
+    std::cout << std::distance(nodes.begin(), last) << std::endl;
+    last = coalescence::BinaryMerger::merge(nodes.begin(), last, N, init, branch, rng);
+  }
+
+  std::copy(nodes.begin(), last, std::ostream_iterator<node_type>(std::cout, " "));
+
+  return 0;
+}
+```
+>Output:
+```((c,d),(a,b))```
+
