@@ -6,7 +6,7 @@ Some usefull ressources are listed further if you want to know more about modern
 
 # A simple coalescence example
 
-> Imagine you sampled five gene copies at time t, and you want to simulate a one-generation step of coalescence in a standard Wright-Fisher model of size N.
+> Imagine you sampled 4 gene copies at time t, and you want to simulate a one-generation step of coalescence in a standard Wright-Fisher model of size N=3.
 
 Did you get it ? Yes ? Are you sure, really ?
 
@@ -26,17 +26,19 @@ Definitely, we do not need to precise these _implementation details_ so early, b
 
 Because we can not anticipate what you will want, the **general interfaces** used in Quetzal let you great freedom in defining the data structures you use in the coalescence process and the operations used for reconstructing the genealogy. You will be totally fine at finding an optimal but **case-specific implementation** of data for solving your problem efficiently ! :+1: 
 
-In two words : we give you the general algorithm, you supply the specific-case data.
+> In two words : we give you the general algorithm, you supply the specific-case data.
 
 Let's have a look at what makes this awesome !
 
 ## Examples
 ### Couting the leaves of a tree
 
-If you are interested in the number of genes copies sharing a same ancestor at a given time, very basic stuffs will do the trick : 
-1. Create 5 nodes with value 1 (nodes are integers) at time 0 (time is integer)
+Let's assume that for some reason you are interested in the number of genes copies sharing a same ancestor after one generation of coalescence backward in time. In this case, very basic stuffs will do the trick : 
+1. Create 4 nodes with value 1 (nodes are integers) at time 0 (time is integer)
 2. When a coalescence event occurs, the new parent is initialized with a 0 value.
 3. Define the branching of a child node A to a parent node B as a sum operand taking B as first argument and A as second argument.
+4. Use a stochastic binary merge algorithm. If N is small enough, it will likely draw two nodes at random in the given range of iterators, merge them into a new node, and give you back the new last iterator.
+5. You can access the new configuration by iterating on the collection of nodes, using the returned last iterator.
 
 ```cpp
 #include "quetzal/coalescence.h"
@@ -50,25 +52,37 @@ If you are interested in the number of genes copies sharing a same ancestor at a
 int main(){
 
   using node_type = int;
-  std::vector<node_type> nodes = {1,1,1,1,1};
-  std::mt19937 rng;
+  std::vector<node_type> nodes = {1,1,1,1};
+  unsigned int N = 3;
 
   node_type init = 0;
   auto branch = [](node_type parent, node_type child){ return parent + child;};
+
+  std::mt19937 rng;
   auto last = coalescence::BinaryMerger::merge(nodes.begin(), nodes.end(), N, init, branch, rng);
 
-  std::cout << "\nAfter one binary merge generation:\n";
-  for(auto it = nodes.begin(); it != last; ++it){
-    std::cout << *it << std::endl;
-  }
+  std::copy(nodes.begin(), last, std::ostream_iterator<T>(std::cout, " "));
 
-return 0;
+  return 0;
 }
 ```
+>Output:
+```2 1 1```
 
+Instead of integers, you could have used strings, for a quite similar effect. Just add the ```include<string>``` directive, and rewrite the nodes definition : 
+```cpp
+  // ...
+  using node_type = std::string;
+  std::vector<node_type> nodes = {a,b,c,d};
+  // ...
+```
+Coalescence will be performed using the summation of an empty string (the parent) and the child string. In the case of strings, the addition means a concatenation.
+>Output:
+```cd b a```
 
 ### Collecting the coalescence times
-If you are interested in studying the distributions of some quantities related to the exact topology of the gene genealogies, you surely will have to use more advanced data structure to represent the nodes of the genealogies, and you will need to define the coalescence event as a branching process between nodes.
+If some times later you are interested in studying the distribution of some quantities related to the exact topology of the simulated gene genealogies, you surely will have to use more advanced data structure and algorithms to represent the genealogical process.
+Let's assume
 
 
 
