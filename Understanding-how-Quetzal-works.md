@@ -1,4 +1,4 @@
-# Intro
+# Introduction
 
 If you are unfamiliar with modern C++ style (iterators, lambdas, auto type inference, compile-time versus runtime polymorphism etc..), you should probably first check [this page](https://msdn.microsoft.com/en-us/library/hh279654.aspx). Some usefull ressources are listed [here](https://stackoverflow.com/questions/388242/the-definitive-c-book-guide-and-list) if you want to know more about modern C++ !
 
