@@ -5,7 +5,7 @@ Then we hope this page will give you some usefull tips to quickly jump into Quet
 
 The most advanced readers still could be interested by some Quetzal features exposed further (code parts). Of course feel free to contact us for feedback or improvements !
 
-Because we think it's an important point to understand how powerful modern C++ (and from here Quetzal) can be, let think a while about this wonderful difference between computers and humans : the abstraction !
+Because we think it's an important point to understand how powerful modern C++ can be (and from here Quetzal), let think a while about this wonderful difference between computers and humans : the abstraction !
 
 # Abstractness versus data representation
 
@@ -21,7 +21,7 @@ You surely intuitively understood what is meant by _gene copies_, _generation_ a
 
 Do not panic, your (absence of) reaction was perfectly fine ! :relieved: You abstracted all these silly details away, because they are irrelevant for having a good understanding of the general problem.
 
-Actually, too much details can greatly hit the quality of your code, in terms of robustness, efficiency, extensibility, and intellectual overhead ! :fearful:
+Actually, too many details can greatly hit the quality of your code, in terms of robustness, efficiency, extensibility, and intellectual overhead ! :fearful:
 
 ## Understanding why details can be soooo boring and dangerous
 
