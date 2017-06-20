@@ -35,28 +35,27 @@ Let's have a look at what makes this awesome !
 
 If you are interested in the number of genes copies sharing a same ancestor at a given time, very basic stuffs will do the trick : 
 1. Create 5 nodes with value 1 (nodes are integers) at time 0 (time is integer)
-2. When a coalescence event occurs, initialize the new parent with 0 value (using integer default constructor).
+2. When a coalescence event occurs, the new parent is initialized with a 0 value.
 3. Define the branching of a child node A to a parent node B as a sum operand taking B as first argument and A as second argument.
 
 ```cpp
 #include "quetzal/coalescence.h"
-#include <random> // std::mt19937
-#include <iostream> // std::cout
-#include <iterator> // std::ostream_iterator
+
+#include <random>    // std::mt19937
+#include <iostream>  // std::cout
+#include <iterator>  // std::ostream_iterator
 #include <algorithm> // std::copy
 
 
 int main(){
 
-  using coalescence::BinaryMerger;
   using node_type = int;
   std::vector<node_type> nodes = {1,1,1,1,1};
   std::mt19937 rng;
 
-  auto init = node_type(); // parent initialization with 0 value
-  auto branching = [](T parent, T child){ return parent + child;};
-
-  auto last = BinaryMerger::merge(nodes.begin(), nodes.end(), N, init, branching, rng);
+  node_type init = 0;
+  auto branch = [](node_type parent, node_type child){ return parent + child;};
+  auto last = coalescence::BinaryMerger::merge(nodes.begin(), nodes.end(), N, init, branch, rng);
 
   std::cout << "\nAfter one binary merge generation:\n";
   for(auto it = nodes.begin(); it != last; ++it){
