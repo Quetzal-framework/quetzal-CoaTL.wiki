@@ -16,7 +16,7 @@ You surely intuitively understood what is meant by _gene copies_, _generation_ a
 * if time was encoded using JJMMYY, JJMMYYYY or a simple integer.
 * what was the exact meaning of a coalescence event in terms of data manipulation. 
 
-Do not panic, your (absence of) reaction was perfectly fine ! You abstracted all these silly details away, because they are quite irrelevant for having a good understanding of the situation.
+Do not panic, your (absence of) reaction was perfectly fine ! You abstracted all these silly details away, because they are quite irrelevant for having a good understanding of the general problem.
 
 ## Understanding why details are soooo boring/dangerous
 
