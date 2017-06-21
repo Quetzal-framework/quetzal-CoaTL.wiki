@@ -10,7 +10,7 @@ If you already know all these stuffs, you still could be interested by some Quet
 
 Because we think it's a key point in understanding how powerful modern C++ can be (and from here Quetzal), let's think a while about this wonderful difference between computers and humans : the abstraction !
 
-# Abstractness versus details
+# What are implementation details and abstraction ?
 
 > Imagine you sampled gene copies at time t, and you want to simulate a one-generation step of coalescence in a standard Wright-Fisher model of size N.
 
@@ -22,17 +22,26 @@ You surely intuitively understood what is meant by _gene copies_, _generation_ a
 * if time was encoded using JJMMYY, JJMMYYYY or a simple integer.
 * what was the exact meaning of a coalescence event in terms of data manipulation. 
 
-Do not panic, your (absence of) reaction was perfectly fine ! :relieved: You abstracted all these silly details away, because they are irrelevant for having a good understanding of the general problem.
+Do not panic, your (absence of) reaction was perfectly fine ! :relieved: You abstracted all these silly details away, because they are irrelevant for having a good understanding of the general problem. 
 
-Actually, too many details can greatly hit the quality of your code, in terms of robustness, efficiency, extensibility, and intellectual overhead ! :fearful:
+These details are called **implementation details**.
+
+Writing code without specifying these implementation details is called **abstraction**.
+
+Actually, focusing on implementation details can greatly hit the quality of your code, in terms of robustness, efficiency, extensibility, readability and intellectual overhead ! :fearful:
+
+**Why ?**
 
 We humans are much more comfortable with abstract concepts, whereas computers are so incredibly good at handling intimidating number of details. Modern C++ offers ways to reconcile these two different world, allowing you to write code with very pleasant levels of abstraction, so you can manipulate concepts more tightly linked with your research thema than with the fearsome internal details of the computer.
+
+> Abstraction allows you to focus on coalescence, landscape, or geographical coordinate vocabulary without caring about pointers, tables, lists, or other details as geographical projection system.
 
 # Understanding why precising details should be delayed as much as possible
 
 Definitely, we do not need to precise _implementation details_ too early, because : 
 1. details are useless when defining or manipulating general concepts (such as coalescence algorithms).
-2. details have the bad habit to be case specific (for sure you will want a different representation of gene copies than your colleague!).
+2. details have the bad habit to be very case specific (for sure you will want a different representation of gene copies than your colleague!).
+3. details use to change **very** frequently, while general purpose stay quite unchanged.
 
 Because we can not anticipate what you will want, we used **abstract interfaces** in Quetzal for letting you great freedom in defining the data structures you use in the coalescence process and the operations used for reconstructing the genealogy. You will be totally fine at finding optimal (but case-specific) implementation details for solving your problem efficiently ! :+1: 
 
