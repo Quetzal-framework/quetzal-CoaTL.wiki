@@ -34,7 +34,7 @@ Actually, focusing on implementation details can greatly hit the quality of your
 
 We humans are much more comfortable with abstract concepts, whereas computers are so incredibly good at handling intimidating number of details. Modern C++ offers ways to reconcile these two different world, allowing you to write code with very pleasant levels of abstraction, so you can manipulate concepts more tightly linked with your research thema than with the fearsome internal details of the computer.
 
-> Abstraction allows you to focus on coalescence, landscape, or geographical coordinate vocabulary without caring about pointers, tables, lists, or other details as geographical projection system.
+> Tip: Abstraction allows you to focus on coalescence, landscape, or geographical coordinate vocabulary without caring about pointers, tables, lists, or other details as geographical projection system.
 
 # Understanding why precising details should be delayed as much as possible
 
