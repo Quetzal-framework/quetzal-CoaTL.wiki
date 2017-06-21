@@ -1,15 +1,13 @@
 # Introduction
 
-If you are unfamiliar with modern C++ style (iterators, lambdas, auto type inference, compile-time versus runtime polymorphism etc..), you should probably first check [this page](https://msdn.microsoft.com/en-us/library/hh279654.aspx). Some usefull ressources are listed [here](https://stackoverflow.com/questions/388242/the-definitive-c-book-guide-and-list) if you want to know more about modern C++ ! 
+If you are unfamiliar with modern C++ style (iterators, lambdas, auto type inference, compile-time versus runtime polymorphism etc...), you should probably first check [this page](https://msdn.microsoft.com/en-us/library/hh279654.aspx). Some usefull ressources are listed [here](https://stackoverflow.com/questions/388242/the-definitive-c-book-guide-and-list) if you want to know more about modern C++ !
 Then we hope this page will give you some usefull tips to quickly jump into Quetzal.
 
-The most advanced readers still could be interested by some Quetzal features exposed further (code parts). Of course feel free to contact us for feedback or improvements !
+The most advanced readers still could be interested by some Quetzal features exposed here (check the source code). Of course feel free to contact us for any feedback or improvements !
 
-Because we think it's an important point to understand how powerful modern C++ can be (and from here Quetzal), let think a while about this wonderful difference between computers and humans : the abstraction !
+Because we think it's a key point in understanding how powerful modern C++ can be (and from here Quetzal), let's think a while about this wonderful difference between computers and humans : the abstraction !
 
-# Jump into Quetzal flexibility
-
-## Abstractness versus data representation
+# Abstractness versus data representation
 
 > Imagine you sampled gene copies at time t, and you want to simulate a one-generation step of coalescence in a standard Wright-Fisher model of size N.
 
@@ -27,7 +25,7 @@ Actually, too many details can greatly hit the quality of your code, in terms of
 
 We humans are much more comfortable with abstract concepts, whereas computers are so incredibly good at handling intimidating number of details. Modern C++ offers ways to reconcile these two different world, allowing you to write code with very pleasant levels of abstraction, so you can manipulate concepts more tightly linked with your research thema than with the fearsome internal details of the computer.
 
-## Understanding why precising details should be delayed as much as possible
+# Understanding why precising details should be delayed as much as possible
 
 Definitely, we do not need to precise _implementation details_ too early, because : 
 1. details are useless when defining or manipulating general concepts (such as coalescence algorithms).
@@ -41,14 +39,14 @@ You could think that we are imposing you more work. Actually, it's the reverse: 
 
 Let's have a look at what makes this awesome !
 
-## Examples
+# Examples
 
 Here we present three real-case problems we had to deal with at some point of our project : counting the leaves of a genealogical tree, manipulate different types of data with coalescence algorithms, and construct the Newick formula of a tree.
 
 * You will see that switching from one problem to another can be done with very little amount of modification. That's good :+1: 
 * Without abstraction, you would have had either to hinder efficiency or to rewrite dozens of lines for adapting the algorithms to each new case you encounter. That would have been very bad, if not infeasible ! :-1: 
 
-### Counting the leaves of a tree
+## Counting the leaves of a tree
 
 Let's assume that for some reason you are interested in the number of genes copies sharing a same ancestor after one generation of coalescence backward in time. In this case, very basic stuffs will do the trick : 
 1. Create 4 nodes with value 1 (nodes are integers) at time 0 (time is integer)
@@ -89,7 +87,7 @@ int main(){
 
 
 
-### Manipulating strings with coalescence algorithms
+## Manipulating strings with coalescence algorithms
 Instead of integers, you could have used strings, for a quite similar effect. 
 
 Just add the ```#include <string>``` directive, and rewrite the nodes definition : 
@@ -107,7 +105,7 @@ This is interesting because it means you can very easily switch between data rep
 
 > Tip : As much as you can, try to forget the type of the data that you manipulate, using type deduction with ```auto``` or type aliasing with ```using``` keyword (as we did using a new type name ```node_type``` for aliasing ```std::string```. You will soon write very robust code ! :1st_place_medal:
 
-### Constructing a Newick formula
+## Constructing a Newick formula
 
 When simulating genealogical trees, it can be very frustrating not to be able to visualize them, especially if we have an interest in topological properties : data visualization is not the strongest point of C++ ! 
 
