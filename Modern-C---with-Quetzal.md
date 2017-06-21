@@ -1,13 +1,16 @@
 # Introduction
 
-If you are unfamiliar with modern C++ style (iterators, lambdas, auto type inference, compile-time versus runtime polymorphism etc...), you should probably first check [this page](https://msdn.microsoft.com/en-us/library/hh279654.aspx). Some usefull ressources are listed [here](https://stackoverflow.com/questions/388242/the-definitive-c-book-guide-and-list) if you want to know more about modern C++ !
-Then we hope this page will give you some usefull tips to quickly jump into Quetzal.
+Quetzal is implemented using modern C++ style. This style can be puzzling if you come from C or if you are used to think at C++ as "C with classes".
 
-The most advanced readers still could be interested by some Quetzal features exposed here (check the source code). Of course feel free to contact us for any feedback or improvements !
+This page is not a tutorial for modern C++ practices, but it aims at illustrating the C++ modern style with some real-cases problems arising from coalescence study. Hopefuly it will give you some usefull tips to quickly jump into Quetzal.
+
+If you are unfamiliar with modern C++ style (iterators, lambdas, auto type inference, compile-time versus runtime polymorphism etc...), you should probably first check [this page](https://msdn.microsoft.com/en-us/library/hh279654.aspx): this will give you an overview of the main points of modern C++. If you want to know more about modern C++, some useful resources are listed [here](https://stackoverflow.com/questions/388242/the-definitive-c-book-guide-and-list). 
+
+If you already know all these stuffs, you still could be interested by some Quetzal features exposed here (check the source code). Of course feel free to contact us for any feedback or improvements !
 
 Because we think it's a key point in understanding how powerful modern C++ can be (and from here Quetzal), let's think a while about this wonderful difference between computers and humans : the abstraction !
 
-# Abstractness versus data representation
+# Abstractness versus details
 
 > Imagine you sampled gene copies at time t, and you want to simulate a one-generation step of coalescence in a standard Wright-Fisher model of size N.
 
@@ -35,16 +38,16 @@ Because we can not anticipate what you will want, we used **abstract interfaces*
 
 > In two words : we give you the general algorithm, you supply the specific-case data.
 
-You could think that we are imposing you more work. Actually, it's the reverse: we aliviate you from the tedious task to copy and paste ten times the same algorithm changing some minor intern details (with all the potential bugs and the maintenance burden that could arise from such major code duplication).
+You could think that we are imposing you more work. Actually, it's the reverse: we alleviate you from the tedious task to copy and paste ten times the same algorithm changing some minor intern details (with all the potential bugs and the maintenance burden that could arise from such major code duplication).
 
 Let's have a look at what makes this awesome !
 
 # Examples
 
-Here we present three real-case problems we had to deal with at some point of our project : counting the leaves of a genealogical tree, manipulate different types of data with coalescence algorithms, and construct the Newick formula of a tree.
+Here we present three real-case problems we had to deal with at some point of our project : counting the leaves of a genealogical tree, changing the data type for coalescence algorithms, and construct the Newick formula of a tree.
 
 * You will see that switching from one problem to another can be done with very little amount of modification. That's good :+1: 
-* Without abstraction, you would have had either to hinder efficiency or to rewrite dozens of lines for adapting the algorithms to each new case you encounter. That would have been very bad, if not infeasible ! :-1: 
+* Without abstraction and use of template techniques, you would have had even more work to do, either hindering efficiency or rewriting dozens of lines for adapting the algorithms to each new case you encounter. That would have been very bad, if not infeasible ! :-1: 
 
 ## Counting the leaves of a tree
 
@@ -103,7 +106,7 @@ Coalescence will be performed using the summation of an empty string (the parent
 
 This is interesting because it means you can very easily switch between data representations, with minor changes on the code. :+1: 
 
-> Tip : As much as you can, try to forget the type of the data that you manipulate, using type deduction with ```auto``` or type aliasing with ```using``` keyword (as we did using a new type name ```node_type``` for aliasing ```std::string```. You will soon write very robust code ! :1st_place_medal:
+> Tip : As much as you can, try to forget the type of the data that you manipulate, using type deduction with ```auto``` or type aliasing with ```using``` keyword (as we did using a new type name ```node_type``` for aliasing ```std::string```. Very soon you will be able to write very robust code :1st_place_medal:
 
 ## Constructing a Newick formula
 
@@ -151,8 +154,9 @@ int main(){
 
 # Conclusion
 
-Through these very simple examples of binary coalescence (we apologize to statisticians for using binary merge approximation with so small population sizes :grin: ), we hope you now begin to understanf how handy it can be to use Quetzal algorithms.
+Through these very simple examples of binary coalescence (we apologize to statisticians for using binary merge approximation with so small population sizes :grin: ), we hope you now begin to understand how handy it can be to use Quetzal algorithms.
 
 > You can tackle an open-ended number of situations using the same algorithm, without loss of efficiency, if you provide the data to treat and the way you want the algorithm to manipulate them.
+> Keep in mind that details use to change frequently, whereas the general purpose of your program will not change. Abstraction can help you in writing code that is able to resist these changes.
 
-Modern C++ can be a bit strange at first glance for those used to older styles, but it has enormous advantages. If you are not familiar, just keep learning, you will discover awesome features ! :wink:
+Modern C++ can be a bit strange at first glance for those used to older styles, but it has enormous advantages. If you are not familiar, just keep reading, learning, coding, you will discover awesome features ! :wink:
