@@ -105,7 +105,7 @@ int main(){
 
 Instead of integers, you could have used strings. So we want to achieve [polymorphism](https://stackoverflow.com/questions/5854581/polymorphism-in-c).
 
-We could have rewritten entirely the same algorithm overloaded for strings, but this is certainly not the way to go: we can not write a new version of an algorithm each time that a user want to use a new data type ! 
+We could have rewritten entirely the same algorithm overloaded for strings, but this is certainly not the way to go: we can not write a new version of an algorithm each time that an user wants to use a new data type ! 
 
 We could have used OOP and inheritance for achieving polymorphism at runtime using virtual functions, but this would have had undesirable side effects:
 * Your new data type should inherit from an ancestor class (more work for you)
@@ -121,9 +121,11 @@ Just add the ```#include <string>``` directive, and rewrite the nodes type defin
   std::vector<node_type> nodes = {"a","b","c","d"};
   // ...
 ```
-Coalescence will be performed using the summation of an empty string (the parent) and the child string. In the case of strings, the addition means a concatenation.
+Default string constructor (for the parent initialization) returns an empty string. Coalescence will be performed calling the plus-operator between the parent and the child string. The operator ```string::operator+(string)``` is defined by the string class, and means a concatenation:
 >Output:
 ```cd b a```
+
+So, just by changing one detail (the type of the node) and two lines, we totally changed the meaning of a coalescence event !
 
 This is interesting because it means you can very easily switch between data representations, with minor changes on the code. :+1: 
 
