@@ -45,6 +45,8 @@ Definitely, we do not need to precise _implementation details_ too early, becaus
 
 Because we can not anticipate what you will want, we used **abstract interfaces** in Quetzal for letting you great freedom in defining the data structures you use in the coalescence process and the operations used for reconstructing the genealogy. You will be totally fine at finding optimal (but case-specific) implementation details for solving your problem efficiently ! :+1: 
 
+We do that using generic programming with templates.
+
 > In two words : we give you the general algorithm, you supply the specific-case data.
 
 You could think that we are imposing you more work. Actually, it's the reverse: we alleviate you from the tedious task to copy and paste ten times the same algorithm changing some minor intern details (with all the potential bugs and the maintenance burden that could arise from such major code duplication).
