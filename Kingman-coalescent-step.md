@@ -22,7 +22,7 @@ Then:
 ```
 ### Arguments:
 * ```nodes``` : the container of nodes collocated in the same deme.
-* ```N``` : the population size in the deme, retrieved from the demographic history object
+* ```N``` : the population size in the deme, possibly retrieved from the demographic history object
 * ```init``` : a copyable object for initializing the parent (see the Coalescence concepts)
 * ```branch``` : a branching functor between parent and child (see the Coalescence concepts)
 * ```rng``` : a random number generator
@@ -33,7 +33,7 @@ With probability 1-1/N, it directly returns an iterator to the past-the-end elem
 
 ### Return value:
 An iterator to the element that follows the last element of the nodes remaining after (possibly no) coalescence.
-The function cannot alter the properties of the object containing the range of elements (i.e., it cannot alter the size of an array or a container): signaling the new size of the shortened range is done by returning an iterator to the element that should be considered its new past-the-end element.
+The function cannot alter the properties of the object containing the range of elements (i.e., it cannot alter the size of an array or a container): **signaling the new size of the shortened range is done by returning an iterator to the element that should be considered its new past-the-end element**.
 The range between first and this iterator includes all the remaining nodes in the sequence.
 
 # Extend to continuous-time process
