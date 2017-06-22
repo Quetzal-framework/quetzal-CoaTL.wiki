@@ -53,7 +53,7 @@ Let's have a look at what makes this awesome !
 
 # Examples
 
-Here we present three real-case problems we had to deal with at some point of our project : counting the leaves of a genealogical tree, changing the data type for coalescence algorithms, and construct the Newick formula of a tree.
+Here we present three real-case problems we had to deal with at some point of our project : count the leaves of a genealogical tree, change the data type for coalescence algorithms, and construct the Newick formula of a tree.
 
 * You will see that switching from one problem to another can be done with very little amount of modification. That's good :+1: 
 * Without abstraction and use of template techniques, you would have had even more work to do, either hindering efficiency or rewriting dozens of lines for adapting the algorithms to each new case you encounter. That would have been very bad, if not infeasible ! :-1: 
