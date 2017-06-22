@@ -32,9 +32,9 @@ Writing code without specifying these implementation details is called **abstrac
 
 **Why ?**
 
-We humans are much more comfortable with abstract concepts, whereas computers are so incredibly good at handling intimidating number of details. Modern C++ offers ways to reconcile these two different world, allowing you to write code with very pleasant levels of abstraction, so you can manipulate concepts more tightly linked with your research thema than with the fearsome internal details of the computer.
+We humans are much more comfortable with abstract concepts, whereas computers are so incredibly good at handling intimidating number of details. You will surely feel at ease when manipulating concepts tightly linked with your research topics (landscape, nodes, mergers, distributions...). You are certainly not interested in fearsome internal details of the computer (integers and bits, arrays, adresses...). Modern C++ offers ways to reconcile these two different worlds making possible to write efficient code with very pleasant levels of abstraction.
 
-> Tip: Abstraction allows you to focus on coalescence, landscape, or geographical coordinate vocabulary without caring about pointers, tables, lists, or other details as geographical projection system.
+> Tip: Abstraction allows you to focus on your problem coalescence, landscape, or geographical coordinate vocabulary without caring about pointers, tables, lists, or other changing details as geographical projection system.
 
 # Understanding why precising details should be delayed as much as possible
 
