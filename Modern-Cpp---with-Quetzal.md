@@ -102,9 +102,19 @@ int main(){
 
 
 ## Manipulating strings with coalescence algorithms
-Instead of integers, you could have used strings, for a quite similar effect. 
 
-Just add the ```#include <string>``` directive, and rewrite the nodes definition : 
+Instead of integers, you could have used strings. So we want to achieve [polymorphism](https://stackoverflow.com/questions/5854581/polymorphism-in-c).
+
+We could have rewritten entirely the same algorithm overloaded for strings, but this is certainly not the way to go: we can not write a new version of an algorithm each time that a user want to use a new data type ! 
+
+We could have used OOP and inheritance for achieving polymorphism at runtime using virtual functions, but this would have had undesirable side effects:
+* Your new data type should inherit from an ancestor class (more work for you)
+* Basic types (integers, strings...) can not inherit from user-defined classes, so you would have to build wrapper class just for them (more work for you)
+* Use of virtual functions can hinder efficiency (more computation time for you)
+
+So we used _templates_ for compile time polymorphism, which makes things easy to change !
+
+Just add the ```#include <string>``` directive, and rewrite the nodes type definition : 
 ```cpp
   // ...
   using node_type = std::string;
