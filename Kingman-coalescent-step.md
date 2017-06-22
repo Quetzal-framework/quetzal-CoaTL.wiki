@@ -15,6 +15,11 @@ Once demographic history is simulated, you can perform coalescence. If the popul
 
 First, include the header : ```include "quetzal/coalescence.h"```
 
+Then: 
+
+```cpp
+  auto last = coalescence::BinaryMerger::merge(nodes.begin(), nodes.end(), N, init, branch, rng);
+```
 ### Arguments:
 * ```nodes``` : the container of nodes collocated in the same deme.
 * ```N``` : the population size in the deme, retrieved from the demographic history object
@@ -23,15 +28,13 @@ First, include the header : ```include "quetzal/coalescence.h"```
 * ```rng``` : a random number generator
 
 ### Algorithm
+With probability 1/N, the function randomly exchanges the positions of all nodes in the given range, insert a new parent node, branch two uniformly sampled nodes and remove them from the range, then returns an iterator to the new past-the-end element.
+With probability 1-1/N, it directly returns an iterator to the past-the-end element of the untouched sequence.
 
 ### Return value:
 An iterator to the element that follows the last element of the nodes remaining after (possibly no) coalescence.
 The function cannot alter the properties of the object containing the range of elements (i.e., it cannot alter the size of an array or a container): signaling the new size of the shortened range is done by returning an iterator to the element that should be considered its new past-the-end element.
 The range between first and this iterator includes all the remaining nodes in the sequence.
-
-```cpp
-  auto last = coalescence::BinaryMerger::merge(nodes.begin(), nodes.end(), N, init, branch, rng);
-```
 
 # Extend to continuous-time process
 
