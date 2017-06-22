@@ -41,7 +41,7 @@ We humans are much more comfortable with abstract concepts, whereas computers ar
 Definitely, we do not need to precise _implementation details_ too early, because : 
 1. details are useless when defining or manipulating general concepts (such as coalescence algorithms).
 2. details have the bad habit to be very case specific (for sure you will want a different representation of gene copies than your colleague!).
-3. details use to change **very** frequently, while general purpose stay quite unchanged.
+3. details use to change **very** frequently, while your general purpose stay quite unchanged.
 
 Because we can not anticipate what you will want, we used **abstract interfaces** in Quetzal for letting you great freedom in defining the data structures you use in the coalescence process and the operations used for reconstructing the genealogy. You will be totally fine at finding optimal (but case-specific) implementation details for solving your problem efficiently ! :+1: 
 
