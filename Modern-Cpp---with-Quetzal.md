@@ -26,9 +26,9 @@ Do not panic, your (absence of) reaction was perfectly fine ! :relieved: You abs
 
 These details are called **implementation details**.
 
-Writing code without specifying these implementation details is called **abstraction**.
-
 Actually, focusing on implementation details can greatly hit the quality of your code, in terms of robustness, efficiency, extensibility, readability and intellectual overhead ! :fearful:
+
+Writing code without specifying these implementation details is called **abstraction**. This can help you to build programs better and faster.
 
 **Why ?**
 
