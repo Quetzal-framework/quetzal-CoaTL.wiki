@@ -74,3 +74,7 @@ int main(){
 # Extend to other binary merge processes
 
 If you are not satisfied by the Bernouilli distribution of the ```coalescence::BinaryMeger```, you can build your own random experience using the ```coalescence::binary_merge algorithm```. This algorithm realizes a binary coalescence event of two nodes among others with probability 1.
+
+```cpp
+  auto last = coalescence::BinaryMerger::merge(nodes.begin(), nodes.end(), init, branch, rng);
+```
