@@ -80,7 +80,14 @@ int main(){
 
 You can build a distribution from these spectra, assigning to each spectrum its probability defined by Von Mises formula. 
 
-As number of configurations grows very fast with k and N, you can choose to filter the configurations, keeping only those with probability superior to a given threshold (or other criterion). In the example belows that could seem of statistical poor quality, but with higher k and N most of the configurations have extremely low output probability so you can discard them.
+##### Filtering
+The number of possible configurations grows very fast with k and N, so memorizing all of them can be intractable for high k or N. As most of the configurations have extremely low output probability, you can choose to filter the spectrum according to their sampling probability, keeping only those wich probability is superior to a given threshold (or other criterion). 
+
+This is done by giving a policy-class acting as a predicate, taking the probability of the spectrum (a double) as argument and returning a boolean. 
+* If the predicate is evaluated as ```true```, the spectrum and its probability will be saved in the distribution. 
+* If the predicate is evaluated as ```false```, the spectrum and its probability will be discarded.
+
+In the example below, the filtering is of poor statistical quality, but with higher k and N most of the configurations have extremely low output probability so you can discard them.
 
 You can choose to truncate the empty tail of the occupancy spectrum, reducing memory load. Spectrum have no more the same length, but they still describe the same experience.
 
