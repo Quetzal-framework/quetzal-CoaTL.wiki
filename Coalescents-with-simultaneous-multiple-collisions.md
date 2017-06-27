@@ -1,16 +1,43 @@
 # Introduction
 
-Large variance of population sizes in complex demographic scenarios can dissuade from using Kingman coalescent with binary merge, as the probability of simultaneous multiple coalescence events can no longer be considered as negligible. It led us to incorporate coalescent with simultaneous multiple collisions in Quetzal, allowing you to switch easily between merger types and simulation optimization strategies.
+Large variance of population sizes in complex demographic scenarios can dissuade you from using Kingman coalescent [Kingman coalescent simulation](https://github.com/Becheler/quetzal/wiki/Kingman-coalescent) with binary merge, as the probability of simultaneous multiple coalescence events can no longer be considered as negligible. It led us to incorporate coalescent with simultaneous multiple collisions in Quetzal, allowing you to switch easily between merger types, and implement various simulation optimization strategies.
 
-# Mapping to urns and balls problem
+# Simulate coalescence with simultaneous multiple merge
 
-## Throw lineages uniformly into parents
+If you are not familiar with the Quetzal concepts for coalescence, please check this [page](https://github.com/Becheler/quetzal/wiki/Kingman-coalescent) first.
 
-When _k_ lineages coalesce in a population a size _N_, this can be seen as throwing _k_ balls uniformly at random in _N_ urns.
+```cpp
+#include "quetzal/coalescence.h"
+
+#include <random>    // std::mt19937
+#include <iostream>  // std::cout
+#include <iterator>  // std::ostream_iterator
+#include <algorithm> // std::copy
+
+
+int main(){
+
+  using node_type = int;
+  std::vector<node_type> nodes = {1,1,1,1};
+  unsigned int N = 3;
+  std::mt19937 rng;
+  using merger_type = quetzal::coalescence::SimultaneousMultiplerMerger<>;
+  auto last = merger_type::merge(nodes.begin(), nodes.end(), N, node_type(), std::plus<node_type>(), rng);
+  std::copy(nodes.begin(), last, std::ostream_iterator<node_type>(std::cout, " "));
+
+  return 0;
+}
+```
+
+
+# Customize simulation strategies
 
 ## Occupancy spectrum
 
 ### Definition
+
+When _k_ lineages coalesce in a population a size _N_, this can be seen as throwing _k_ balls uniformly at random in _N_ urns.
+
 We call occupancy spectrum the vector of integers of size k+1, which the ith term gives the number of urns that contain exactly i balls. The sum of the elements of the vector is equal to the number of urns.
 
 ### Example 1
