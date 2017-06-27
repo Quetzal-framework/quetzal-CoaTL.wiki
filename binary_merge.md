@@ -2,7 +2,8 @@ Defined in header ```quetzal/coalescence.h```
 
 ***
 ```cpp
-template<
+template
+<
 class BidirectionalIterator, 
 class T,
 class BinaryOperation,
