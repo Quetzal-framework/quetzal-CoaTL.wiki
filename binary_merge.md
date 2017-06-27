@@ -2,9 +2,15 @@ Defined in header ```quetzal/coalescence.h```
 
 ***
 ```cpp
-  template<class BidirectionalIterator, class T, class BinaryOperation, class Generator>
-  BidirectionalIterator binary_merge(BidirectionalIterator first, BidirectionalIterator last, 
-                                     T init, BinaryOperation const& binary_op, Generator& g)
+template<
+class BidirectionalIterator, 
+class T,
+class BinaryOperation,
+class Generator
+>
+BidirectionalIterator 
+binary_merge(BidirectionalIterator first, BidirectionalIterator last, 
+             T init, BinaryOperation const& binary_op, Generator& g)
 ```
 ***
 
