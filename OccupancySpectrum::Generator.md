@@ -1,5 +1,5 @@
 Defined in header ```quetzal/coalescence.h```
-***
+
 ```cpp
 struct Generator;
 ```
@@ -14,7 +14,7 @@ occupancy_spectrum_type | The type of the occupancy spectrum generated
 ### Member functions
 Member function | Description
 ----------  | ------------
-generate()  | Generate all configurations
+[generate()](https://github.com/Becheler/quetzal/wiki/OccupancySpectrum::Generator::generate)  | Generate all configurations
 
 ### Example
 
