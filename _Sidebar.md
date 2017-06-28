@@ -8,3 +8,4 @@ Overview
 * Algorithms
 * Policies
 * Containers
+* [Occupancy spectrum](https://github.com/Becheler/quetzal/wiki/Occupancy-spectrum)
