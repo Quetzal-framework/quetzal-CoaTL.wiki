@@ -1,3 +1,5 @@
+The probability of a given occupancy spectrum was given by von Mises (1939), and is described in the book "Urn models and their application: an approach to modern discrete probability theory" (by John and Kotz, 1977, p.115).
+
 You can build a distribution from these spectra, assigning to each spectrum its probability defined by Von Mises formula.
 
 > Defined in ```cpp #include "quetzal/coalescence/occupancy_spectrum/OccupancySpectrumDistribution.h ```
@@ -16,9 +18,10 @@ int main(){
   OccupancySpectrumDistribution<> dist(k, N);
   std::cout << dist << std::endl;
 
-  // Sample from it :
+  // Sample :
   std::mt19937 g;
   auto spectrum = dist(g);
+
   return 0;
 }
 ```
