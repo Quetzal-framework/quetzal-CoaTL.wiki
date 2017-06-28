@@ -9,6 +9,5 @@ Overview
 * Policies
 * Containers
 * [Occupancy spectrum](https://github.com/Becheler/quetzal/wiki/Occupancy-spectrum)
-    * [Definition](https://github.com/Becheler/quetzal/wiki/OS_definition)
     * Generative algorithm
     * Pseudo-random generation
