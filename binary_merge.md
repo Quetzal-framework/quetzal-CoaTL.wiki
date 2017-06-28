@@ -39,3 +39,31 @@ An iterator to the element that follows the last element of the nodes remaining 
     return last;
   }
 ```
+
+### Example
+```cpp
+#include "quetzal/coalescence.h"
+
+#include <random>     // std::mt19937
+#include <iostream>   // std::cout
+#include <iterator>   // std::ostream_iterator
+#include <algorithm>  // std::copy
+#include <functional> // std::plus
+
+int main(){
+
+  using node_type = int;
+  std::vector<node_type> nodes = {1,1,1,1};
+  unsigned int N = 3;
+  node_type init;
+  std::mt19937 rng;
+
+  using quetzal::coalescence::binary_merge;
+  auto last = binary_merge(nodes.begin(), nodes.end(), init, std::plus<node_type>(), rng);
+
+  std::copy(nodes.begin(), last, std::ostream_iterator<node_type>(std::cout, " "));
+  return 0;
+}
+```
+>Output:
+```2 1 1```
