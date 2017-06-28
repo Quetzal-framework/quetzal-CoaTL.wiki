@@ -10,5 +10,5 @@ Overview
 * [Containers](https://github.com/Becheler/quetzal/wiki/coalescence::containers)
 * [Occupancy spectrum](https://github.com/Becheler/quetzal/wiki/Occupancy-spectrum)
     * [Generative algorithm](https://github.com/Becheler/quetzal/wiki/OccupancySpectrum::Generator)
-    * [Probability distribution](https://github.com/Becheler/quetzal/wiki/Occupancy-spectrum-probability-distribution)
+    * [Probability distribution](https://github.com/Becheler/quetzal/wiki/Probability-distribution)
     * [Pseudo-random generation](https://github.com/Becheler/quetzal/wiki/Occupancy-spectrum-probability-distribution)
