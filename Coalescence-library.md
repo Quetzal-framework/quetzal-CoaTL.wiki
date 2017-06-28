@@ -6,11 +6,11 @@ The coalescence library defines algorithms and data structures for reconstructin
 
 ***
 
-### [Policies](https://github.com/Becheler/quetzal/wiki/coalescence::policies)
+### [Policies](https://github.com/Becheler/quetzal/wiki/Policies)
 
 ***
 
-### [Containers](https://github.com/Becheler/quetzal/wiki/coalescence::containers)
+### [Containers](https://github.com/Becheler/quetzal/wiki/Containers)
 
 ***
 ### [Occupancy spectrum](https://github.com/Becheler/quetzal/wiki/Occupancy-spectrum)
