@@ -90,7 +90,7 @@ P( 	[6, 3, 1, 0, 0, 0]      ) = 0.504
 P( 	[5, 5, 0, 0, 0, 0]      ) = 0.3024
 ```
 
-##### Remove empty queue of occupancy spectra
+#### Remove empty queue of occupancy spectra
 
 ```cpp
 #include "OccupancySpectrumDistribution.h"
@@ -122,7 +122,7 @@ P( 	[6, 3, 1]       ) = 0.504
 P( 	[5, 5]  ) = 0.3024
 ```
 
-##### Combine strategies.
+#### Combine strategies.
 
 ```cpp
 #include "OccupancySpectrumDistribution.h"
