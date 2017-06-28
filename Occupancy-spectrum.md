@@ -2,7 +2,7 @@ Under some hypothesis, the occupancy spectrum abstracts the concept of a simulta
 
 When coalescing _k_ lineages with uniform coalescence probability in _N_ parents, if lineages are undistinguishable and can be sampled uniformly at random, a step of a discrete-time coalescence process can be seen as throwing _k_ balls uniformly at random in _N_ urns.
 
-We call occupancy spectrum the vector of integers of size _k+1_, which the _i_th term gives the number of urns that contain exactly _i_ balls. The sum of the elements of the vector is equal to _N_.
+We call occupancy spectrum the vector of integers of size _k+1_, which the _i_ th term gives the number of urns that contain exactly _i_ balls. The sum of the elements of the vector is equal to _N_.
 
 It can be seen as a vector giving the number of parents having a given number of children.
 
