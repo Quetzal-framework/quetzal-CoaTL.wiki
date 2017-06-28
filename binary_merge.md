@@ -11,7 +11,7 @@ class Generator
 >
 BidirectionalIterator 
 binary_merge(BidirectionalIterator first, BidirectionalIterator last, 
-             T init, BinaryOperation const& binary_op, Generator& g)
+             T init, BinaryOperation op, Generator& g)
 ```
 ***
 
