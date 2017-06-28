@@ -1,6 +1,6 @@
 ```cpp
 template<class Callback>
-static void generate(unsigned int n, unsigned int m, Callback& callback)
+static void generate(unsigned int n, unsigned int m, Callback& fun)
 ```
 ***
 Generate all possible occupancy spectra when throwing _n_ balls in _m_ urns, and apply the callback function on each generated spectrum.
@@ -10,7 +10,7 @@ Name | Description
 ---------------|-------------------------------
 __n__          | the number of balls
 __m__          | the number of urns
-__callback__   | unary operation function object that will be applied on each generated spectrum. The signature of the function should be equivalent to the following: ```Ret fun(const Generator::occupancy_spectrum_type &sp);```. The signature does not have to be ```const&```.
+__fun__        | unary operation function object that will be applied on each generated spectrum. The signature of the function should be equivalent to the following: ```Ret fun(const Generator::occupancy_spectrum_type &sp);```. The signature does not have to be ```const&```.
 
 ### Return value
 As the set of all configurations grows extremely fast with _k_ and _N_, nothing is returned. Spectra retrieval is done by the callback function.
