@@ -12,5 +12,5 @@ The coalescence library defines algorithms and data structures for reconstructin
 
 ### [Containers](https://github.com/Becheler/quetzal/wiki/coalescence::containers)
 
-
-  
+***
+### [Occupancy spectrum](https://github.com/Becheler/quetzal/wiki/Occupancy-spectrum)
