@@ -1,6 +1,12 @@
 Defined in ```"quetzal/coalescence.h"```
 
-Generating an occupancy spectrum can be done in more than one way. Choosing the best alternative depends on your needs. The two policy classes below can help you two build flexible algorithms parametrized on the spectrum generation policy. You can extend and build other policy classes, provided they fulfil the requirement of defining a public static member ```template<Generator> static OccupancySpectrum Policy::sample(unsigned int n, unsigned int m, Generator& g)```
+Generating an occupancy spectrum can be done in more than one way. 
+
+Choosing the best alternative depends on your needs. 
+
+The two policy classes below can help you two build flexible algorithms parametrized on the spectrum generation policy.
+
+You can extend and build other policy classes, provided they fulfil the requirement of defining a public static member ```template<Generator> static OccupancySpectrum Policy::sample(unsigned int n, unsigned int m, Generator& g)```
 
 Policy                    | Description
 --------------------------|-------------------
