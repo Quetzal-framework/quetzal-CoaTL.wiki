@@ -22,8 +22,9 @@ SpectrumHandler       | Function object class modifying the spectrum to optimize
 Int                   | A big integer class for probability computation
 Float                 | A big float class for probability computation
 
-> Defined in ```cpp #include "quetzal/coalescence/occupancy_spectrum/OccupancySpectrumDistribution.h ```
+### Examples
 
+#### Default construction
 ```cpp
 #include "quetzal/coalescence.h"   // OccupancySpectrumDistribution
 #include <random>                  // std::mt19937
@@ -55,14 +56,8 @@ P( 	[7, 1, 2, 0, 0, 0]      ) = 0.108
 P( 	[6, 3, 1, 0, 0, 0]      ) = 0.504
 P( 	[5, 5, 0, 0, 0, 0]      ) = 0.3024
 ```
-##### Filtering for minimizing memory overload.
-The number of possible configurations grows very fast with k and N, so memorizing all of them can be intractable for high k or N. As most of the configurations have extremely low output probability, you can choose to filter the spectrum according to their sampling probability, keeping only those which probability is superior to a given threshold (or other criterion). 
-
-This is done by giving a policy-class acting as a predicate, taking the probability of the spectrum (a double) as argument and returning a boolean. 
-* If the predicate is evaluated as ```true```, the spectrum and its probability will be saved in the distribution. 
-* If the predicate is evaluated as ```false```, the spectrum and its probability will be discarded.
-
-In the example below, the filtering is of poor statistical quality, but with higher k and N most of the configurations have extremely low output probability so you can discard them.
+#### Remove low probability configurations
+In the example below, the removal is of poor statistical quality, but with higher k and N most of the configurations have extremely low output probability so you can discard them.
 
 ```cpp
 #include "OccupancySpectrumDistribution.h"
@@ -95,9 +90,7 @@ P( 	[6, 3, 1, 0, 0, 0]      ) = 0.504
 P( 	[5, 5, 0, 0, 0, 0]      ) = 0.3024
 ```
 
-##### Truncation of empty boxes tail of the spectrum for speed and memory optimization.
-
-You can choose to truncate the empty tail of the occupancy spectrum, reducing memory load. Spectrum are shorter as empty urns have been retrieved, and their are faster to iterate over than their complete equivalent.
+##### Remove empty queue of occupancy spectra
 
 ```cpp
 #include "OccupancySpectrumDistribution.h"
@@ -129,7 +122,7 @@ P( 	[6, 3, 1]       ) = 0.504
 P( 	[5, 5]  ) = 0.3024
 ```
 
-##### Combining truncation and filtering.
+##### Combine strategies.
 
 ```cpp
 #include "OccupancySpectrumDistribution.h"
