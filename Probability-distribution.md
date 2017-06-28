@@ -5,8 +5,8 @@ You can build a distribution from these spectra, assigning to each spectrum its 
 > Defined in ```cpp #include "quetzal/coalescence/occupancy_spectrum/OccupancySpectrumDistribution.h ```
 
 ```cpp
-#include "OccupancySpectrumDistribution.h"
-#include <random>    // std::mt19937
+#include "quetzal/coalescence.h"   // OccupancySpectrumDistribution
+#include <random>                  // std::mt19937
 
 int main(){
 
