@@ -57,7 +57,7 @@ P( 	[6, 3, 1, 0, 0, 0]      ) = 0.504
 P( 	[5, 5, 0, 0, 0, 0]      ) = 0.3024
 ```
 #### Remove low probability configurations
-In the example below, the removal is of poor statistical quality, but with higher k and N most of the configurations have extremely low output probability so you can discard them.
+In the example below, the removal is of poor statistical quality, but with higher number of urns or balls most of the configurations have extremely low output probability so you can discard them.
 
 ```cpp
 #include "OccupancySpectrumDistribution.h"
