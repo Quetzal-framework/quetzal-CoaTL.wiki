@@ -5,7 +5,7 @@ Overview
 * [Modern Cpp](https://github.com/Becheler/quetzal/wiki/Modern-Cpp---with-Quetzal)
 
 [Coalescence library](https://github.com/Becheler/quetzal/wiki/Coalescence-library)
-* Algorithms
+* [Algorithms](https://github.com/Becheler/quetzal/wiki/Coalescence::algorithms)
 * Policies
 * Containers
 * [Occupancy spectrum](https://github.com/Becheler/quetzal/wiki/Occupancy-spectrum)
