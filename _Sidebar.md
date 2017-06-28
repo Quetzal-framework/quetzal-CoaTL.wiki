@@ -10,4 +10,4 @@ Overview
 * [Containers](https://github.com/Becheler/quetzal/wiki/coalescence::containers)
 * [Occupancy spectrum](https://github.com/Becheler/quetzal/wiki/Occupancy-spectrum)
     * [Generative algorithm](https://github.com/Becheler/quetzal/wiki/OccupancySpectrum::Generator)
-    * Pseudo-random generation
+    * [Pseudo-random generation](https://github.com/Becheler/quetzal/wiki/Occupancy-spectrum-pseudo-random-generation)
