@@ -54,7 +54,6 @@ int main(){
 
   using node_type = int;
   std::vector<node_type> nodes = {1,1,1,1};
-  unsigned int N = 3;
   node_type init;
   std::mt19937 rng;
 
