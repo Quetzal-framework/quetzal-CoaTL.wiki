@@ -1,13 +1,10 @@
-## Generate the occupancy spectrum
+Defined in ```"quetzal/coalescence.h"```
 
-### Generate on the fly
-Each time that _k_ lineages has to choose a parent in _N_ parents, for each of the _k_ lineages, a parent _i_ is uniformly chosen, then the occupancy spectrum is reconstructed.
+Generating an occupancy spectrum can be done in more than one way. Choosing the best alternative depends on your needs. The two policy classes below can help you two build flexible algorithms parametrized on the spectrum generation policy. You can extend and build other policy classes, provided they fulfil the requirement of defining a public static member ```template<Generator> static OccupancySpectrum Policy::sample(unsigned int n, unsigned int m, Generator& g)```
 
-
-You can try to improve performance by [memoization techniques](https://en.wikipedia.org/wiki/Memoization), as described below.
-
-### Sample in memoized distribution
-
-The probability of a given occupancy spectrum was given by von Mises (1939), and is described in the book "Urn models and their application: an approach to modern discrete probability theory" (by John and Kotz, 1977, p.115).
+Policy                    | Description
+--------------------------|-------------------
+on_the_fly                | Samples uniformly a parent among _m_ for each of the _n_ balls then deduce the occupancy spectrum
+in_memoized_distribution  | Samples the occupancy spectrum directly in its probability distribution. Constructs the distribution only once, when sampling for a couple (_n_ , _m_ ) is done for first time.
 
 
