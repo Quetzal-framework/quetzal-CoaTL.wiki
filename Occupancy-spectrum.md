@@ -20,11 +20,4 @@ Another very unlikely output would be:
 ```
 > Meaning: 9 urns contain 0 ball, 1 urns contain each 5.
 
-Occupancy spectra are used for various multiple merge algorithms.
-
-A spectrum can be obtained from various ways, encapsulated in policy classes defining the member ```static OccupancySpectrum Policy::sample(unsigned int k, unsigned int N)```
-
-Policy                       | Description
------------------------------|--------------------
-on_the_fly                   | distribute _k_ lineages in _N_ urns and deduce the spectrum.
-in_memoized_distribution     | sample a spectrum in the probability distribution parametrized by _k_ and _N_, construct the distribution only at first sample.
+Occupancy spectra are used for various multiple merge algorithms. They can be constructed using a generative algorithm, and they can be sampled from a pseudo-random distribution parametrized by _k_ and _N_.
