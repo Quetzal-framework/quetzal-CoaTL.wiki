@@ -37,7 +37,7 @@ int main(){
   unsigned int k = 5;
   unsigned int N = 10;
 
-  generator_type::generate(k,N, callaback);
+  generator_type::generate(k,N, callback);
 
   return 0;
 }
