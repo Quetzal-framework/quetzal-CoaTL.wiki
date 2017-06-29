@@ -32,7 +32,7 @@ int main(){
 	Tree<int> B(std::move(a));
 
 
-  // initializatioon moving children
+        // initializatioon moving children
 	using T = Tree<std::string>;
 	std::vector<T> children { T("a"), T("b") } ;
 	T e("e", std::move(children));
