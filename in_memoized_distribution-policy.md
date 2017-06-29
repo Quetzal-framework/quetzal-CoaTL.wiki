@@ -1,12 +1,12 @@
 Defined in header ```quetzal/coalescence.h```
 
 ```cpp
-struct on_the_fly;
+struct in_memoized_distribution;
 ```
 
 ***
 
-Samples uniformly a parent among m for each of the n balls then deduce the occupancy spectrum.
+Samples the occupancy spectrum directly in its probability distribution. Constructs the distribution only once, when sampling for a couple (n , m ) is done for first time.
 
 ### Member function
 
@@ -26,7 +26,7 @@ int main(){
 
   std::mt19937 g;
 
-  auto a = coalescence::occupancy_spectrum::on_the_fly::sample(10,10, g);
+  auto a = quetzal::coalescence::occupancy_spectrum::in_memoized_distribution::sample(10,10, g);
   for(auto const& it : a){
     std::cout << it << " ";
   }
@@ -36,5 +36,5 @@ int main(){
 ```
 >Possible output:
 ```cpp
-4 3 2 1 0 0 0 0 0 0 0
+3 5 1 1 0 0 0 0 0 0 0
 ```
