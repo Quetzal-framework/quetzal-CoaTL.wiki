@@ -4,5 +4,5 @@ Although coalescence library algorithms are generic and do not depend on specifi
 
 Container                       | Description
 ------------------------------- | -------------------
- __Tree__                       | represent a tree topology (class template)
- __Forest__                     | geolocated collection of trees (class template)
+ [__Tree__](https://github.com/Becheler/quetzal/wiki/Tree)     | represent a tree topology (class template)
+ [__Forest__](https://github.com/Becheler/quetzal/wiki/Forest)                     | geolocated collection of trees (class template)
