@@ -25,8 +25,8 @@ static auto sample(unsigned int k, unsigned int N, Generator& g)
 int main(){
 
   std::mt19937 g;
-
-  auto a = coalescence::occupancy_spectrum::on_the_fly::sample(10,10, g);
+  using quetzal::coalescence::occupancy_spectrum::on_the_fly;
+  auto a = on_the_fly::sample(10,10, g);
   for(auto const& it : a){
     std::cout << it << " ";
   }
