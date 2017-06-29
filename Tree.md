@@ -2,7 +2,7 @@ Defined in header ```quetzal/coalescence.h```
 
 ```cpp
 template<class CellT>
-class Tree
+class Tree;
 ```
 Template container class for representing tree structure like gene genealogies. Each node of the genealogy contains a user-defined data type ```CellT```. This is a flexible way for manipulating any arbitrary complex information you would like to store while reconstructing a coalescent for further retrieval (geographic position of the nodes, allelic state, time ...).
 
