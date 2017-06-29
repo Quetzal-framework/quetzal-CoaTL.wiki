@@ -9,7 +9,7 @@ Template container class for representing tree structure like gene genealogies. 
 ### Member function
 Name | Description
 -------------| ----------------------
-(constructor) | constructs the tree.
+[(constructor)](https://github.com/Becheler/quetzal/wiki/coalescent::Tree::Tree()) | constructs the tree.
 (destructor)  | destructs the tree.
 operator=     | assigns value to a tree.
 cell          | access tree cell.
