@@ -1,3 +1,10 @@
+Signature | Description
+----------|--------------
+```const CellT& Tree<CellT>::cell() const;``` | Read-only data access
+```CellT& Tree<CellT>::cell();``` | Read-and-write data access
+
+Access to data member.
+
 ### Example
 
 ```cpp
