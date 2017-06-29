@@ -1,3 +1,24 @@
+Defined in header ```quetzal/coalescence.h```
+
+```cpp
+template<class CellT>
+class Tree
+```
+Template container class for representing tree structure like gene genealogies. Each node of the genealogy contains a user-defined data type ```CellT```. This is a flexible way for manipulating any arbitrary complex information you would like to store while reconstructing a coalescent for further retrieval (geographic position of the nodes, allelic state, time ...).
+
+### Member function
+Name | Description
+-------------| ----------------------
+(constructor) | constructs the tree.
+(destructor)  | destructs the tree.
+operator=     | assigns value to a tree.
+cell          | access tree cell.
+add_child     | adds a subtree to the tree.
+has_parent    | checks whether the tree is a subtree of another tree.
+has_children  | checks whether the tree has subtrees.
+pre_order_DFS | applies a function object to each node in a depth first search.
+access_leaves_by_DFS | applies a function object to each leaves in a depth first search.
+
 ### Example
 
 ```cpp
