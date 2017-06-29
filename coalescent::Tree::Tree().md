@@ -2,6 +2,7 @@ Signature | Remark
 ----------|-------------------
 ```Tree();```   | CellT must be default constructible
 ```Tree(const CellT& cell);``` | CellT must be copy constructible.
+```Tree(const SelfType& other);``` | CellT must be copy constructible.
 ```Tree(CellT&& cell) noexcept;``` | CellT must be move constructible.
 ```Tree(Tree<CellT>&& other) noexcept;``` |  CellT must be move constructible.
 ```Tree(CellT&& cell, std::vector<Tree<CellT>>&& children) noexcept;``` | CellT must be move constructible.
