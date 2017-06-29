@@ -12,7 +12,7 @@ Name | Description
 [(constructor)](https://github.com/Becheler/quetzal/wiki/coalescent::Tree::Tree()) | constructs the tree.
 (destructor)  | destructs the tree.
 operator=     | assigns value to a tree.
-cell          | access tree cell.
+[cell](https://github.com/Becheler/quetzal/wiki/coalescence::Tree:cell())          | access tree cell.
 add_child     | adds a subtree to the tree.
 has_parent    | checks whether the tree is a subtree of another tree.
 has_children  | checks whether the tree has subtrees.
