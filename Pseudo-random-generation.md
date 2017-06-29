@@ -11,6 +11,6 @@ You can extend and build other policy classes, provided they fulfil the requirem
 Policy                    | Description
 --------------------------|-------------------
 [on_the_fly](https://github.com/Becheler/quetzal/wiki/on_the_fly-policy)                | Samples uniformly a parent among _m_ for each of the _n_ balls then deduce the occupancy spectrum
-in_memoized_distribution  | Samples the occupancy spectrum directly in its probability distribution. Constructs the distribution only once, when sampling for a couple (_n_ , _m_ ) is done for first time.
+[in_memoized_distribution](https://github.com/Becheler/quetzal/wiki/in_memoized_distribution-policy)  | Samples the occupancy spectrum directly in its probability distribution. Constructs the distribution only once, when sampling for a couple (_n_ , _m_ ) is done for first time.
 
 
