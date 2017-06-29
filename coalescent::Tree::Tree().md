@@ -19,7 +19,6 @@ Signature | Remark
 int main(){
 
 	using quetzal::coalescence::Tree;
-	using std::string;
 
 	// initialization by default constructor
 	Tree<int> first;
@@ -32,10 +31,12 @@ int main(){
 	// initialization moving cell
 	Tree<int> B(std::move(a));
 
-        // initializatioon moving children
-	std::vector<Tree<string>> children("a","b");
-	Tree<string> e("e", std::move(children));
 
-        return 0;
+  // initializatioon moving children
+	using T = Tree<std::string>;
+	std::vector<T> children { T("a"), T("b") } ;
+	T e("e", std::move(children));
+
+  return 0;
 }
 ```
