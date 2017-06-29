@@ -4,7 +4,7 @@ Defined in header ```quetzal/coalescence.h```
 template<class CellT>
 class Tree;
 ```
-Template container class for representing tree structure like gene genealogies. Each node of the genealogy contains a user-defined data type ```CellT```. This is a flexible way for extend the use to any arbitrary complex information you would like to store while reconstructing a coalescent for further retrieval (geographic position of the nodes, allelic state, time ...). Take benefit of move semantics to avoid copying the whole genealogies.
+Template container class for representing tree structure like gene genealogies. Each node of the genealogy contains a user-defined data type ```CellT```. This is a flexible way for extend the use to any arbitrary complex information you would like to store while reconstructing a coalescent for further retrieval (geographic position of the nodes, allelic state, time ...). It supports [move semantics](https://stackoverflow.com/questions/3106110/what-are-move-semantics) so it is possible to manipulate trees without copying the whole genealogies all the time.
 
 ### Member function
 Name | Description
