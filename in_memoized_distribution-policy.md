@@ -25,8 +25,8 @@ static auto sample(unsigned int k, unsigned int N, Generator& g)
 int main(){
 
   std::mt19937 g;
-
-  auto a = quetzal::coalescence::occupancy_spectrum::in_memoized_distribution::sample(10,10, g);
+  using quetzal::coalescence::occupancy_spectrum::in_memoized_distribution;
+  auto a = in_memoized_distribution::sample(10,10, g);
   for(auto const& it : a){
     std::cout << it << " ";
   }
