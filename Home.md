@@ -1,4 +1,4 @@
-[[https://github.com/Becheler/quetzal/blob/master/pictures/quetzal_logo.png]]
+[[pictures/quetzal_logo.png]]
 
 QuetzalCoaTL (COALescence Template Library), or Quetzal for shorter use, is a C++ template library for simulating coalescence processes in spatially explicit landscapes with complex demography.
 
