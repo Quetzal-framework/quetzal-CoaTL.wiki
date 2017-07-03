@@ -1,4 +1,4 @@
-# Introduction
+## Introduction
 
 Quetzal is implemented using modern C++ style. This style can be puzzling if you come from C or if you are used to think at C++ as "C with classes".
 
@@ -10,7 +10,7 @@ If you already know all these stuffs, you still could be interested by some Quet
 
 Because we think it's a key point in understanding how powerful modern C++ can be (and from here Quetzal), let's think a while about this wonderful difference between computers and humans : the abstraction !
 
-# What are implementation details and abstraction ?
+## What are implementation details and abstraction ?
 
 > Imagine you sampled gene copies at time t, and you want to simulate a one-generation step of coalescence in a standard Wright-Fisher model of size N.
 
@@ -36,7 +36,7 @@ We humans are much more comfortable with abstract concepts, whereas computers ar
 
 > Tip: Abstraction allows you to focus on your problem coalescence, landscape, or geographical coordinate vocabulary without caring about pointers, tables, lists, or other changing details as geographical projection system.
 
-# Understanding why precising details should be delayed as much as possible
+## Understanding why precising details should be delayed as much as possible
 
 Definitely, we do not need to precise _implementation details_ too early, because : 
 1. details are useless when defining or manipulating general concepts (such as coalescence algorithms).
@@ -53,14 +53,14 @@ You could think that we are imposing you more work. Actually, it's the reverse: 
 
 Let's have a look at what makes this awesome !
 
-# Examples
+## Examples
 
 Here we present three real-case problems we had to deal with at some point of our project : count the leaves of a genealogical tree, change the data type for coalescence algorithms, and construct the Newick formula of a tree.
 
 * You will see that switching from one problem to another can be done with very little amount of modification. That's good :+1: 
 * Without abstraction and use of template techniques, you would have had even more work to do, either hindering efficiency or rewriting dozens of lines for adapting the algorithms to each new case you encounter. That would have been very bad, if not infeasible ! :-1: 
 
-## Counting the leaves of a tree
+### Counting the leaves of a tree
 
 Let's assume that for some reason you are interested in the number of genes copies sharing a same ancestor after one generation of coalescence backward in time. In this case, very basic stuffs will do the trick : 
 1. Create 4 nodes with value 1 (nodes are integers) at time 0 (time is integer)
@@ -101,7 +101,7 @@ int main(){
 
 
 
-## Manipulating strings with coalescence algorithms
+### Manipulating strings with coalescence algorithms
 
 Instead of integers, you could have used strings. So we want to achieve [polymorphism](https://stackoverflow.com/questions/5854581/polymorphism-in-c).
 
@@ -131,7 +131,7 @@ This is interesting because it means you can very easily switch between data rep
 
 > Tip : As much as you can, try to forget the type of the data that you manipulate, using type deduction with ```auto``` or type aliasing with ```using``` keyword (as we did using a new type name ```node_type``` for aliasing ```std::string```. Very soon you will be able to write very robust code :1st_place_medal:
 
-## Constructing a Newick formula
+### Constructing a Newick formula
 
 When simulating genealogical trees, it can be very frustrating not to be able to visualize them, especially if we have an interest in topological properties : data visualization is not the strongest point of C++ ! 
 
@@ -175,7 +175,7 @@ int main(){
 >Output:
 ```((c,d),(a,b))```
 
-# Conclusion
+## Conclusion
 
 Through these very simple examples of binary coalescence (we apologize to statisticians for using binary merge approximation with so small population sizes :grin: ), we hope you now begin to understand how handy it can be to use Quetzal algorithms.
 
